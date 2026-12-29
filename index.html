@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fff9e6" />
-  <title>Portfolio Emas Saya</title>
+  <title>GoldQuest — Portfolio Emas</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon.jpg" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -51,9 +51,18 @@
       gap: 10px;
     }
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 22px;
       font-weight: 900;
       letter-spacing: -0.5px;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
     }
     .btn-mini {
       background: var(--yellow);
@@ -89,18 +98,20 @@
     .card.peach { background: var(--peach); }
 
     /* Hero Banner */
-    .hero-top {
-      background: linear-gradient(135deg, #60a5fa 0%, #93c5fd 65%, #fde047 100%);
-      border-bottom: var(--border);
-      padding: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-radius: 13px 13px 0 0;
-    }
     .hero-card {
       padding: 0;
       overflow: hidden;
+    }
+    .hero-banner-wrap {
+      border-bottom: var(--border);
+      line-height: 0;
+      background: #93c5fd;
+    }
+    .hero-banner-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
     }
     .hero-body {
       padding: 16px;
@@ -287,23 +298,23 @@
 
   <!-- Top Bar -->
   <div class="topbar">
-    <div class="brand">🪙 GoldQuest</div>
+    <div class="brand">
+      <img src="icon.jpg" alt="GoldQuest" />
+      <span>GoldQuest</span>
+    </div>
     <button class="btn-mini" onclick="switchTab('tambah')">+ Belian baru</button>
   </div>
 
   <!-- TAB 1: RINGKASAN -->
   <div id="tab-ringkasan" class="tab-page active">
     <div class="card hero-card">
-      <div class="hero-top">
-        <div>
-          <div style="font-size:12px; font-weight:800; text-transform:uppercase;">Portfolio Emas Saya</div>
-          <div style="font-size:11px; font-weight:700;" id="datePill">Memuatkan data...</div>
-        </div>
-        <div style="font-size:34px;">🏆</div>
+      <div class="hero-banner-wrap">
+        <img src="banner.jpg" alt="GoldQuest Banner" />
       </div>
       <div class="hero-body">
         <div class="big-val" id="totalPortfolio">RM0.00</div>
         <div class="badge-row">
+          <span class="badge" id="datePill">Memuatkan data...</span>
           <span class="badge green" id="totalProfitPill">▲ +RM0 (+0%)</span>
           <span class="badge" id="spot999Pill">999: RM0.00/g</span>
         </div>
