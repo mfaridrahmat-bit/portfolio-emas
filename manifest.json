@@ -1,15 +1,15 @@
 {
-  "name": "Portfolio Emas Saya",
-  "short_name": "Emas",
+  "name": "GoldQuest - Portfolio Emas",
+  "short_name": "GoldQuest",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0f0e0c",
-  "theme_color": "#0f0e0c",
+  "background_color": "#fff9e6",
+  "theme_color": "#fff9e6",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2534/2534204.png",
+      "src": "icon.jpg",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/jpeg"
     }
   ]
 }
