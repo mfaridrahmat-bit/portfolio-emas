@@ -1,5 +1,5 @@
 {
-  "name": "GoldQuest - Portfolio Emas",
+  "name": "My Portfolio Emas",
   "short_name": "GoldQuest",
   "start_url": "./",
   "display": "standalone",
@@ -7,7 +7,7 @@
   "theme_color": "#fff9e6",
   "icons": [
     {
-      "src": "icon.jpg",
+      "src": "1798510020431.jpg",
       "sizes": "512x512",
       "type": "image/jpeg"
     }
