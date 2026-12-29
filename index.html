@@ -3,133 +3,378 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f0e0c" />
+  <meta name="theme-color" content="#fff9e6" />
   <title>Portfolio Emas Saya</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2534/2534204.png" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --bg: #0f0e0c;
-      --card: #1a1814;
-      --card-2: #24211b;
-      --border: #332e25;
-      --gold: #d4a843;
-      --gold-soft: #f0cf7b;
-      --text: #f5f0e6;
-      --muted: #a69d8d;
-      --green: #3ddc84;
-      --red: #ff6b6b;
-      --blue: #5aa9ff;
+      --bg: #fff9e6;
+      --ink: #1e1e2e;
+      --yellow: #ffe047;
+      --yellow-soft: #fff2b2;
+      --mint: #c6f6d5;
+      --blue: #c8dbff;
+      --peach: #ffd6cc;
+      --white: #ffffff;
+      --muted: #4a4a5e;
+      --green: #16a34a;
+      --red: #dc2626;
+      --border: 2.5px solid #1e1e2e;
+      --shadow: 3px 3px 0 #1e1e2e;
+      --radius: 16px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; max-width: 560px; margin: 0 auto; line-height: 1.45; }
-    .card { background: linear-gradient(160deg, #1f1c16 0%, #15130f 100%); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
-    .card.plain { background: var(--card); }
-    .eyebrow { display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
-    .dot { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #ffe59e, var(--gold)); }
-    .big-val { font-size: 36px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; }
-    .sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--card-2); border: 1px solid var(--border); }
-    .pill.green { background: rgba(61, 220, 132, 0.14); color: var(--green); border-color: rgba(61, 220, 132, 0.3); }
-    .pill.gold { background: rgba(212, 168, 67, 0.16); color: var(--gold-soft); border-color: rgba(212, 168, 67, 0.35); }
-    .bar-wrap { height: 10px; background: #2c2820; border-radius: 999px; overflow: hidden; display: flex; margin: 10px 0; }
-    .bar-modal { background: #6b6559; height: 100%; }
-    .bar-profit { background: linear-gradient(90deg, #b88b28, #f0cf7b); height: 100%; }
-    .split { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
-    .split strong { color: var(--text); }
-    h2 { font-size: 17px; margin-bottom: 4px; }
-    .buyback-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-top: 10px; }
-    .buyback-val { font-size: 24px; font-weight: 700; margin: 4px 0; }
-    .profit-line { font-size: 13px; color: var(--green); margin-bottom: 6px; }
-    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 4px; }
-    input, select { width: 100%; background: #12100d; border: 1px solid var(--border); color: var(--text); padding: 9px 10px; border-radius: 10px; font-size: 14px; }
-    button { background: linear-gradient(135deg, #d4a843, #b58724); color: #14110b; border: none; padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; width: 100%; margin-top: 12px; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      padding: 14px 14px 92px;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+    .btn-mini {
+      background: var(--yellow);
+      color: var(--ink);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      width: auto;
+      margin: 0;
+    }
+    .btn-mini:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #1e1e2e;
+    }
+
+    /* Kad */
+    .card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card.yellow { background: var(--yellow-soft); }
+    .card.mint { background: var(--mint); }
+    .card.blue { background: var(--blue); }
+    .card.peach { background: var(--peach); }
+
+    /* Hero Banner */
+    .hero-top {
+      background: linear-gradient(135deg, #60a5fa 0%, #93c5fd 65%, #fde047 100%);
+      border-bottom: var(--border);
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 13px 13px 0 0;
+    }
+    .hero-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .hero-body {
+      padding: 16px;
+      background: var(--yellow-soft);
+    }
+    .big-val {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.8px;
+      margin-bottom: 6px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge.green { background: #bbf7d0; color: #14532d; }
+    .badge.dark { background: var(--ink); color: var(--yellow); }
+
+    /* Bar progress modal vs untung */
+    .bar-wrap {
+      height: 12px;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 10px 0 8px;
+    }
+    .bar-modal { background: #cbd5e1; height: 100%; border-right: 2px solid var(--ink); }
+    .bar-profit { background: #4ade80; height: 100%; }
+
+    .split {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .split strong { color: var(--ink); font-weight: 800; }
+
+    /* Row ringkas ala ClaimQuest */
+    .quick-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .quick-row.mint { background: var(--mint); }
+    .quick-row.blue { background: var(--blue); }
+    .quick-row.peach { background: var(--peach); }
+    .quick-row .label-wrap { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
+    .quick-row .icon-box {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--white); border: 2px solid var(--ink);
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+    }
+    .quick-row .val { font-weight: 900; font-size: 16px; }
+
+    /* Form & Button */
+    h2 { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
+    .sub { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    label { font-size: 11px; font-weight: 800; color: var(--ink); display: block; margin-bottom: 4px; text-transform: uppercase; }
+    input, select {
+      width: 100%;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    button.primary {
+      background: var(--yellow);
+      color: var(--ink);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 12px;
+    }
+    button.primary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #1e1e2e;
+    }
     button:disabled { opacity: 0.6; }
-    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-    .stat-num { font-size: 20px; font-weight: 700; margin-top: 4px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
-    th, td { padding: 8px 4px; text-align: right; border-bottom: 1px solid var(--border); }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+    th, td { padding: 8px 4px; text-align: right; border-bottom: 1.5px solid #e5e0c8; font-weight: 700; }
     th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
-    th { color: var(--muted); font-weight: 600; font-size: 11px; }
-    .scroll-table { max-height: 290px; overflow-y: auto; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; border-bottom: 2px solid var(--ink); }
+    .scroll-table { max-height: 360px; overflow-y: auto; }
+
+    /* Chart */
     .chart-box { position: relative; height: 220px; margin-top: 10px; }
-    .badge-top { font-size: 10px; background: var(--gold); color: #111; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
-    .flex-between { display: flex; justify-content: space-between; align-items: center; }
-    .status-msg { font-size: 12px; color: var(--green); margin-top: 8px; min-height: 16px; }
+    .mode-btns { display: flex; gap: 6px; }
+    .mode-btn {
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--white);
+    }
+    .mode-btn.active { background: var(--yellow); box-shadow: 2px 2px 0 #1e1e2e; }
+
+    /* Stat grid */
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .stat-card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 12px;
+    }
+    .stat-num { font-size: 19px; font-weight: 900; margin-top: 4px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: var(--white);
+      border-top: var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 8px 10px;
+      gap: 6px;
+      z-index: 50;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .nav-item.active {
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+    }
+    .nav-icon { font-size: 17px; }
+
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+    .status-msg { font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 16px; }
   </style>
 </head>
 <body>
 
-  <div class="card">
-    <div class="eyebrow"><span class="dot"></span> Portfolio Emas Saya</div>
-    <div class="big-val" id="totalPortfolio">RM0.00</div>
-    <div class="sub" id="portfolioBreakdown">Fizikal (spot) + MIGA-i (harga bank beli)</div>
-    <div class="pill-row">
-      <span class="pill green" id="totalProfitPill">▲ +RM0 (+0%)</span>
-      <span class="pill" id="spot999Pill">999: RM0.00/g</span>
-      <span class="pill" id="datePill">Memuatkan data...</span>
-    </div>
-    <div class="bar-wrap">
-      <div class="bar-modal" id="barModal" style="width:40%"></div>
-      <div class="bar-profit" id="barProfit" style="width:60%"></div>
-    </div>
-    <div class="split">
-      <div>Modal <strong id="modalTotalTxt">RM0</strong></div>
-      <div>Untung <strong id="profitTotalTxt">RM0</strong></div>
-    </div>
-    <div class="sub" style="margin-top:8px; margin-bottom:0;" id="multiplierTxt">Setiap RM1 modal kini bernilai RM1.00</div>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="brand">🪙 GoldQuest</div>
+    <button class="btn-mini" onclick="switchTab('tambah')">+ Belian baru</button>
   </div>
 
-  <div class="card plain">
-    <h2>+ Tambah Belian Baru</h2>
-    <div class="sub">Auto-simpan terus ke tab <strong>Belian</strong> dalam Google Sheet</div>
-    <div class="input-row">
-      <div>
-        <label>Tarikh Beli</label>
-        <input type="date" id="newDate" />
+  <!-- TAB 1: RINGKASAN -->
+  <div id="tab-ringkasan" class="tab-page active">
+    <div class="card hero-card">
+      <div class="hero-top">
+        <div>
+          <div style="font-size:12px; font-weight:800; text-transform:uppercase;">Portfolio Emas Saya</div>
+          <div style="font-size:11px; font-weight:700;" id="datePill">Memuatkan data...</div>
+        </div>
+        <div style="font-size:34px;">🏆</div>
       </div>
-      <div>
-        <label>Jenis Emas</label>
-        <select id="newType">
-          <option value="999">Fizikal 999</option>
-          <option value="916">Fizikal 916</option>
-          <option value="MIGA-i">Maybank MIGA-i</option>
-        </select>
+      <div class="hero-body">
+        <div class="big-val" id="totalPortfolio">RM0.00</div>
+        <div class="badge-row">
+          <span class="badge green" id="totalProfitPill">▲ +RM0 (+0%)</span>
+          <span class="badge" id="spot999Pill">999: RM0.00/g</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-modal" id="barModal" style="width:40%"></div>
+          <div class="bar-profit" id="barProfit" style="width:60%"></div>
+        </div>
+        <div class="split">
+          <div>Modal <strong id="modalTotalTxt">RM0</strong></div>
+          <div>Untung <strong id="profitTotalTxt">RM0</strong></div>
+        </div>
+        <div style="font-size:12px; font-weight:700; margin-top:8px; color:var(--muted);" id="multiplierTxt">Setiap RM1 modal kini bernilai RM1.00</div>
       </div>
     </div>
-    <div class="input-row">
-      <div>
-        <label>Berat (g)</label>
-        <input type="number" id="newWeight" placeholder="cth: 1.00" step="0.01" />
+
+    <div class="quick-row mint" onclick="switchTab('jualan')">
+      <div class="label-wrap">
+        <div class="icon-box">💎</div>
+        <div>
+          <div>Habib Buyback</div>
+          <div style="font-size:11px; color:var(--muted);" id="quickHabibSub">+RM0</div>
+        </div>
       </div>
-      <div>
-        <label>Jumlah Modal (RM)</label>
-        <input type="number" id="newModal" placeholder="cth: 500.00" step="0.01" />
+      <div class="val" id="quickHabibVal">RM0.00 ›</div>
+    </div>
+
+    <div class="quick-row blue" onclick="switchTab('jualan')">
+      <div class="label-wrap">
+        <div class="icon-box">🏦</div>
+        <div>
+          <div>Public Gold</div>
+          <div style="font-size:11px; color:var(--muted);" id="quickPgSub">+RM0</div>
+        </div>
+      </div>
+      <div class="val" id="quickPgVal">RM0.00 ›</div>
+    </div>
+
+    <div class="quick-row peach" onclick="switchTab('jualan')">
+      <div class="label-wrap">
+        <div class="icon-box">📱</div>
+        <div>
+          <div>Maybank MIGA-i</div>
+          <div style="font-size:11px; color:var(--muted);" id="quickMigaSub">Baki 0.00g</div>
+        </div>
+      </div>
+      <div class="val" id="quickMigaVal">RM0.00 ›</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="sub" style="margin:0;">Berat Fizikal</div>
+        <div class="stat-num" id="statWeight">0.00 g</div>
+        <div style="font-size:11px; font-weight:700; color:var(--muted); margin-top:2px;" id="statSplit">999: 0g · 916: 0g</div>
+      </div>
+      <div class="stat-card">
+        <div class="sub" style="margin:0;">Purata Beli 999</div>
+        <div class="stat-num" id="statAvg">RM0.00/g</div>
+        <div style="font-size:11px; font-weight:700; color:var(--muted); margin-top:2px;" id="statLotsCount">0 rekod</div>
       </div>
     </div>
-    <div style="margin-top:8px;">
-      <label>Catatan (pilihan)</label>
-      <input type="text" id="newNote" placeholder="cth: Public Gold / Habib / Maybank" />
-    </div>
-    <button id="btnSaveLot" onclick="saveNewLot()">Simpan Belian ke Google Sheet</button>
-    <div class="status-msg" id="saveStatus"></div>
   </div>
 
-  <div class="card plain">
-    <h2>Kalau dijual hari ini</h2>
-    <div class="sub" id="sellSub">Emas fizikal sahaja: harga beli balik × berat</div>
-
-    <div class="buyback-box">
-      <div class="flex-between">
-        <span style="font-size:13px; color:var(--muted);">Habib (harga kau isi)</span>
-        <span class="badge-top">TERTINGGI</span>
+  <!-- TAB 2: JUALAN & HARGA HARIAN -->
+  <div id="tab-jualan" class="tab-page">
+    <div class="card mint">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Habib (Beli Balik)</h2>
+        <span class="badge dark">TERTINGGI</span>
       </div>
-      <div class="buyback-val" id="habibTotal">RM0.00</div>
-      <div class="profit-line" id="habibProfit">+RM0</div>
+      <div class="big-val" style="font-size:28px; margin-top:4px;" id="habibTotal">RM0.00</div>
+      <div style="font-size:13px; font-weight:800; color:var(--green);" id="habibProfit">+RM0</div>
       <div class="input-row">
         <div>
           <label>Habib 999 (RM/g)</label>
@@ -142,10 +387,10 @@
       </div>
     </div>
 
-    <div class="buyback-box">
-      <div style="font-size:13px; color:var(--muted);">Public Gold (bukan PG)</div>
-      <div class="buyback-val" id="pgTotal">RM0.00</div>
-      <div class="profit-line" id="pgProfit">+RM0</div>
+    <div class="card blue">
+      <h2>Public Gold (Bukan PG)</h2>
+      <div class="big-val" style="font-size:28px;" id="pgTotal">RM0.00</div>
+      <div style="font-size:13px; font-weight:800; color:var(--green);" id="pgProfit">+RM0</div>
       <div class="input-row">
         <div>
           <label>PG Beli Balik 999</label>
@@ -158,97 +403,149 @@
       </div>
     </div>
 
-    <div class="buyback-box">
-      <div style="font-size:13px; color:var(--muted);">Spot tolak buy back</div>
-      <div class="buyback-val" id="spotBbTotal">RM0.00</div>
-      <div class="profit-line" id="spotBbProfit">+RM0</div>
+    <div class="card peach">
+      <h2>Spot Tolak Buy Back</h2>
+      <div class="big-val" style="font-size:28px;" id="spotBbTotal">RM0.00</div>
+      <div style="font-size:13px; font-weight:800; color:var(--green);" id="spotBbProfit">+RM0</div>
       <div class="input-row">
         <div>
           <label>Spot 999 (RM/g)</label>
           <input type="number" id="inSpot999" value="484.09" step="0.01" oninput="recalc()" />
         </div>
         <div>
-          <label>Spread / Potong (%)</label>
+          <label>Spread (%)</label>
           <input type="number" id="inSpread" value="9" step="0.1" oninput="recalc()" />
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="card plain">
-    <h2>Maybank MIGA-i</h2>
-    <div class="sub" id="migaSub">Baki 1.00 g · Modal RM532.25</div>
-    <div class="input-row">
-      <div>
-        <label>Bank Jual (RM/g)</label>
-        <input type="number" id="inMigaSell" value="511.37" step="0.01" oninput="recalc()" />
+    <div class="card yellow">
+      <h2>Maybank MIGA-i</h2>
+      <div class="sub" id="migaSub">Baki 1.00 g · Modal RM532.25</div>
+      <div class="input-row">
+        <div>
+          <label>Bank Jual (RM/g)</label>
+          <input type="number" id="inMigaSell" value="511.37" step="0.01" oninput="recalc()" />
+        </div>
+        <div>
+          <label>Bank Beli (RM/g)</label>
+          <input type="number" id="inMigaBuy" value="480.38" step="0.01" oninput="recalc()" />
+        </div>
       </div>
-      <div>
-        <label>Bank Beli (RM/g)</label>
-        <input type="number" id="inMigaBuy" value="480.38" step="0.01" oninput="recalc()" />
+      <div class="split" style="margin-top:10px;">
+        <div>Nilai Jual: <strong id="migaVal">RM0.00</strong></div>
+        <div>P&L: <strong id="migaPnl">RM0.00</strong></div>
       </div>
-    </div>
-    <div class="split" style="margin-top:12px;">
-      <div>Nilai Jual ke Maybank: <strong id="migaVal">RM0.00</strong></div>
-      <div>Untung/Rugi: <strong id="migaPnl">RM0.00</strong></div>
-    </div>
-    <div class="sub" style="margin:6px 0 0;" id="migaSpread">Spread: RM30.99/g</div>
-    <button onclick="saveTodayMarket()" id="btnSaveMarket">Simpan Harga PG, Habib & MIGA-i Hari Ini ke Sheet</button>
-    <div class="status-msg" id="marketStatus"></div>
-  </div>
-
-  <div class="stat-grid">
-    <div class="stat-card">
-      <div class="sub" style="margin:0;">Jumlah Berat Fizikal</div>
-      <div class="stat-num" id="statWeight">0.00 g</div>
-      <div style="font-size:11px; color:var(--muted); margin-top:4px;" id="statSplit">999: 0g · 916: 0g</div>
-    </div>
-    <div class="stat-card">
-      <div class="sub" style="margin:0;">Purata Harga Beli (999)</div>
-      <div class="stat-num" id="statAvg">RM0.00/g</div>
-      <div style="font-size:11px; color:var(--muted); margin-top:4px;" id="statLotsCount">0 lot</div>
+      <div style="font-size:12px; font-weight:700; margin-top:4px; color:var(--muted);" id="migaSpread">Spread: RM30.99/g</div>
+      <button class="primary" onclick="saveTodayMarket()" id="btnSaveMarket">💾 Simpan Harga Hari Ini ke Sheet</button>
+      <div class="status-msg" id="marketStatus"></div>
     </div>
   </div>
 
-  <div class="card plain">
-    <h2>Perbandingan Nilai Jual Balik</h2>
-    <div class="chart-box">
-      <canvas id="compareChart"></canvas>
-    </div>
-  </div>
-
-  <div class="card plain">
-    <div class="flex-between">
-      <h2>Trend Harga & Delta (999)</h2>
-      <div style="display:flex; gap:6px;">
-        <button onclick="setTrendMode('price')" id="btnModePrice" style="width:auto; margin:0; padding:5px 10px; font-size:11px;">Harga</button>
-        <button onclick="setTrendMode('delta')" id="btnModeDelta" style="width:auto; margin:0; padding:5px 10px; font-size:11px; background:#2c2820; color:var(--text);">Delta vs Spot</button>
+  <!-- TAB 3: GRAF -->
+  <div id="tab-graf" class="tab-page">
+    <div class="card">
+      <h2>Perbandingan Nilai Jual Balik</h2>
+      <div class="sub">Modal vs pilihan jualan hari ini</div>
+      <div class="chart-box">
+        <canvas id="compareChart"></canvas>
       </div>
     </div>
-    <div class="sub" id="trendSub">Trend harga RM/g: Spot vs PG/PB vs Habib</div>
-    <div class="chart-box">
-      <canvas id="trendChart"></canvas>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <h2>Trend Harga (999)</h2>
+        <div class="mode-btns">
+          <button class="mode-btn active" onclick="setTrendMode('price')" id="btnModePrice">Harga</button>
+          <button class="mode-btn" onclick="setTrendMode('delta')" id="btnModeDelta">Delta</button>
+        </div>
+      </div>
+      <div class="sub" id="trendSub">Spot vs PG/PB vs Habib (RM/g)</div>
+      <div class="chart-box">
+        <canvas id="trendChart"></canvas>
+      </div>
     </div>
   </div>
 
-  <div class="card plain">
-    <div class="flex-between">
-      <h2>Senarai Pegangan</h2>
-      <span class="pill gold" style="font-size:11px;" id="badgeLotsCount">0 Lot</span>
+  <!-- TAB 4: PEGANGAN -->
+  <div id="tab-pegangan" class="tab-page">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h2>Senarai Pegangan</h2>
+        <span class="badge dark" id="badgeLotsCount">0 Lot</span>
+      </div>
+      <div class="scroll-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Tarikh</th>
+              <th>Jenis</th>
+              <th>Berat</th>
+              <th>Beli/g</th>
+              <th>Modal</th>
+            </tr>
+          </thead>
+          <tbody id="lotsBody"></tbody>
+        </table>
+      </div>
     </div>
-    <div class="scroll-table">
-      <table>
-        <thead>
-          <tr>
-            <th>Tarikh</th>
-            <th>Jenis</th>
-            <th>Berat</th>
-            <th>Beli/g</th>
-            <th>Modal</th>
-          </tr>
-        </thead>
-        <tbody id="lotsBody"></tbody>
-      </table>
+  </div>
+
+  <!-- TAB 5: TAMBAH BELIAN -->
+  <div id="tab-tambah" class="tab-page">
+    <div class="card yellow">
+      <h2>+ Tambah Belian Baru</h2>
+      <div class="sub">Auto-simpan terus ke tab <strong>Belian</strong> Google Sheet</div>
+      <div class="input-row">
+        <div>
+          <label>Tarikh Beli</label>
+          <input type="date" id="newDate" />
+        </div>
+        <div>
+          <label>Jenis Emas</label>
+          <select id="newType">
+            <option value="999">Fizikal 999</option>
+            <option value="916">Fizikal 916</option>
+            <option value="MIGA-i">Maybank MIGA-i</option>
+          </select>
+        </div>
+      </div>
+      <div class="input-row">
+        <div>
+          <label>Berat (g)</label>
+          <input type="number" id="newWeight" placeholder="cth: 1.00" step="0.01" />
+        </div>
+        <div>
+          <label>Jumlah Modal (RM)</label>
+          <input type="number" id="newModal" placeholder="cth: 500.00" step="0.01" />
+        </div>
+      </div>
+      <div style="margin-top:8px;">
+        <label>Catatan (pilihan)</label>
+        <input type="text" id="newNote" placeholder="cth: Public Gold / Habib / Maybank" />
+      </div>
+      <button class="primary" id="btnSaveLot" onclick="saveNewLot()">💾 Simpan Belian ke Google Sheet</button>
+      <div class="status-msg" id="saveStatus"></div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <div class="bottom-nav">
+    <div class="nav-item active" id="nav-ringkasan" onclick="switchTab('ringkasan')">
+      <span class="nav-icon">🏠</span>
+      <span>Ringkasan</span>
+    </div>
+    <div class="nav-item" id="nav-jualan" onclick="switchTab('jualan')">
+      <span class="nav-icon">💰</span>
+      <span>Jualan</span>
+    </div>
+    <div class="nav-item" id="nav-graf" onclick="switchTab('graf')">
+      <span class="nav-icon">📈</span>
+      <span>Graf</span>
+    </div>
+    <div class="nav-item" id="nav-pegangan" onclick="switchTab('pegangan')">
+      <span class="nav-icon">📋</span>
+      <span>Pegangan</span>
     </div>
   </div>
 
@@ -268,6 +565,18 @@
       navigator.serviceWorker.register("sw.js").catch(console.error);
     }
 
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-page").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      const navEl = document.getElementById("nav-" + tabName);
+      if (navEl) navEl.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (tabName === "graf") {
+        setTimeout(() => { recalc(); renderTrendChart(); }, 60);
+      }
+    }
+
     function rm(n) {
       return "RM" + Number(n).toLocaleString("en-MY", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
@@ -276,9 +585,7 @@
       let key = localStorage.getItem("gold_api_key");
       if (!key || forceReset) {
         key = prompt("Masukkan Secret Key Portfolio Emas:");
-        if (key) {
-          localStorage.setItem("gold_api_key", key.trim());
-        }
+        if (key) localStorage.setItem("gold_api_key", key.trim());
       }
       return key ? key.trim() : "";
     }
@@ -309,8 +616,7 @@
         }
       });
 
-      const tbody = document.getElementById("lotsBody");
-      tbody.innerHTML = LOTS.map(l => `
+      document.getElementById("lotsBody").innerHTML = LOTS.map(l => `
         <tr>
           <td>${l.d}</td>
           <td>${l.t}</td>
@@ -326,8 +632,8 @@
       document.getElementById("statAvg").textContent = W999 > 0 ? rm(MODAL_999 / W999) + "/g" : "RM0.00/g";
       document.getElementById("statLotsCount").textContent = LOTS.length + " rekod";
       document.getElementById("badgeLotsCount").textContent = LOTS.length + " Lot";
-      document.getElementById("sellSub").textContent = `Emas fizikal sahaja (${totFiz.toFixed(2)} g): harga beli balik × berat`;
       document.getElementById("migaSub").textContent = `Baki ${MIGA_GRAM.toFixed(2)} g · Modal ${rm(MIGA_MODAL)}`;
+      document.getElementById("quickMigaSub").textContent = `Baki ${MIGA_GRAM.toFixed(2)} g`;
 
       recalc();
       renderTrendChart();
@@ -350,7 +656,6 @@
       const pct = totalModal > 0 ? (totalProfit / totalModal) * 100 : 0;
 
       document.getElementById("totalPortfolio").textContent = rm(totalVal);
-      document.getElementById("portfolioBreakdown").textContent = `Fizikal ${rm(fizikalSpot)} (spot) · MIGA-i ${rm(migaVal)} (bank beli)`;
       document.getElementById("totalProfitPill").textContent = `${totalProfit >= 0 ? "▲ +" : "▼ "}${rm(totalProfit)} (${pct.toFixed(1)}%)`;
       document.getElementById("spot999Pill").textContent = `999: RM${spot999.toFixed(2)}/g`;
 
@@ -365,23 +670,30 @@
       document.getElementById("migaPnl").textContent = (migaPnl >= 0 ? "+" : "") + rm(migaPnl);
       document.getElementById("migaPnl").style.color = migaPnl >= 0 ? "var(--green)" : "var(--red)";
       document.getElementById("migaSpread").textContent = `Spread: RM${(migaSell - migaBuy).toFixed(2)}/g`;
+      document.getElementById("quickMigaVal").textContent = rm(migaVal) + " ›";
 
       const h999 = parseFloat(document.getElementById("inHabib999").value) || 0;
       const h916In = parseFloat(document.getElementById("inHabib916").value);
       const h916 = !isNaN(h916In) && h916In > 0 ? h916In : h999 * 0.9167;
       const habibTot = W999 * h999 + W916 * h916;
+      const habibPnl = habibTot - MODAL_FIZIKAL;
 
       const pg999 = parseFloat(document.getElementById("inPg999").value) || 0;
       const pg916 = parseFloat(document.getElementById("inPg916").value) || 0;
       const pgTot = W999 * pg999 + W916 * pg916;
+      const pgPnl = pgTot - MODAL_FIZIKAL;
 
       const spotBbTot = fizikalSpot * (1 - spreadPct);
 
       document.getElementById("habibTotal").textContent = rm(habibTot);
-      document.getElementById("habibProfit").textContent = `+${rm(habibTot - MODAL_FIZIKAL)} (${MODAL_FIZIKAL > 0 ? (((habibTot - MODAL_FIZIKAL) / MODAL_FIZIKAL) * 100).toFixed(1) : "0.0"}%)`;
+      document.getElementById("habibProfit").textContent = `+${rm(habibPnl)} (${MODAL_FIZIKAL > 0 ? ((habibPnl / MODAL_FIZIKAL) * 100).toFixed(1) : "0.0"}%)`;
+      document.getElementById("quickHabibVal").textContent = rm(habibTot) + " ›";
+      document.getElementById("quickHabibSub").textContent = `Untung +${rm(habibPnl)}`;
 
       document.getElementById("pgTotal").textContent = rm(pgTot);
-      document.getElementById("pgProfit").textContent = `+${rm(pgTot - MODAL_FIZIKAL)} (${MODAL_FIZIKAL > 0 ? (((pgTot - MODAL_FIZIKAL) / MODAL_FIZIKAL) * 100).toFixed(1) : "0.0"}%)`;
+      document.getElementById("pgProfit").textContent = `+${rm(pgPnl)} (${MODAL_FIZIKAL > 0 ? ((pgPnl / MODAL_FIZIKAL) * 100).toFixed(1) : "0.0"}%)`;
+      document.getElementById("quickPgVal").textContent = rm(pgTot) + " ›";
+      document.getElementById("quickPgSub").textContent = `Untung +${rm(pgPnl)}`;
 
       document.getElementById("spotBbTotal").textContent = rm(spotBbTot);
       document.getElementById("spotBbProfit").textContent = `+${rm(spotBbTot - MODAL_FIZIKAL)} (${MODAL_FIZIKAL > 0 ? (((spotBbTot - MODAL_FIZIKAL) / MODAL_FIZIKAL) * 100).toFixed(1) : "0.0"}%)`;
@@ -401,15 +713,21 @@
         type: "bar",
         data: {
           labels: ["Modal", "Spot BB", "PG", "Spot", "Habib"],
-          datasets: [{ data, backgroundColor: ["#6b6559", "#8c7a52", "#5aa9ff", "#d4a843", "#3ddc84"], borderRadius: 8 }]
+          datasets: [{
+            data,
+            backgroundColor: ["#cbd5e1", "#ffd6cc", "#c8dbff", "#ffe047", "#86efac"],
+            borderColor: "#1e1e2e",
+            borderWidth: 2,
+            borderRadius: 8
+          }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            y: { ticks: { color: "#a69d8d" }, grid: { color: "#2b261d" } },
-            x: { ticks: { color: "#f5f0e6" }, grid: { display: false } }
+            y: { ticks: { color: "#1e1e2e", font: { weight: "bold" } }, grid: { color: "#e5e0c8" } },
+            x: { ticks: { color: "#1e1e2e", font: { weight: "bold" } }, grid: { display: false } }
           }
         }
       });
@@ -417,13 +735,11 @@
 
     function setTrendMode(mode) {
       trendMode = mode;
-      document.getElementById("btnModePrice").style.background = mode === "price" ? "linear-gradient(135deg, #d4a843, #b58724)" : "#2c2820";
-      document.getElementById("btnModePrice").style.color = mode === "price" ? "#14110b" : "var(--text)";
-      document.getElementById("btnModeDelta").style.background = mode === "delta" ? "linear-gradient(135deg, #d4a843, #b58724)" : "#2c2820";
-      document.getElementById("btnModeDelta").style.color = mode === "delta" ? "#14110b" : "var(--text)";
+      document.getElementById("btnModePrice").classList.toggle("active", mode === "price");
+      document.getElementById("btnModeDelta").classList.toggle("active", mode === "delta");
       document.getElementById("trendSub").textContent = mode === "price"
-        ? "Trend harga RM/g: Spot vs PG/PB vs Habib"
-        : "Delta (+RM/g atau -RM/g) berbanding harga Spot 999";
+        ? "Spot vs PG/PB vs Habib (RM/g)"
+        : "Delta (+RM/g atau -RM/g) berbanding Spot 999";
       renderTrendChart();
     }
 
@@ -442,13 +758,13 @@
 
       const datasets = trendMode === "price"
         ? [
-            { label: "Spot 999", data: spotData, borderColor: "#d4a843", tension: 0.3, spanGaps: true },
-            { label: "PG / PB", data: pgData, borderColor: "#5aa9ff", tension: 0.3, spanGaps: true },
-            { label: "Habib", data: habibData, borderColor: "#3ddc84", tension: 0.3, spanGaps: true }
+            { label: "Spot 999", data: spotData, borderColor: "#eab308", backgroundColor: "#eab308", borderWidth: 2.5, tension: 0.3, spanGaps: true },
+            { label: "PG / PB", data: pgData, borderColor: "#2563eb", backgroundColor: "#2563eb", borderWidth: 2.5, tension: 0.3, spanGaps: true },
+            { label: "Habib", data: habibData, borderColor: "#16a34a", backgroundColor: "#16a34a", borderWidth: 2.5, tension: 0.3, spanGaps: true }
           ]
         : [
-            { label: "Delta PG/PB", data: pgData, borderColor: "#5aa9ff", tension: 0.3, spanGaps: true },
-            { label: "Delta Habib", data: habibData, borderColor: "#3ddc84", tension: 0.3, spanGaps: true }
+            { label: "Delta PG/PB", data: pgData, borderColor: "#2563eb", backgroundColor: "#2563eb", borderWidth: 2.5, tension: 0.3, spanGaps: true },
+            { label: "Delta Habib", data: habibData, borderColor: "#16a34a", backgroundColor: "#16a34a", borderWidth: 2.5, tension: 0.3, spanGaps: true }
           ];
 
       if (trendChart) trendChart.destroy();
@@ -458,10 +774,10 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: "#f5f0e6", font: { size: 11 } } } },
+          plugins: { legend: { labels: { color: "#1e1e2e", font: { size: 11, weight: "bold" } } } },
           scales: {
-            y: { ticks: { color: "#a69d8d" }, grid: { color: "#2b261d" } },
-            x: { ticks: { color: "#a69d8d", maxTicksLimit: 7 }, grid: { display: false } }
+            y: { ticks: { color: "#1e1e2e", font: { weight: "bold" } }, grid: { color: "#e5e0c8" } },
+            x: { ticks: { color: "#1e1e2e", maxTicksLimit: 7, font: { weight: "bold" } }, grid: { display: false } }
           }
         }
       });
@@ -518,7 +834,7 @@
         return;
       }
       btn.disabled = true;
-      status.style.color = "var(--gold-soft)";
+      status.style.color = "var(--ink)";
       status.textContent = "Menyimpan ke Google Sheet...";
       try {
         const updated = await postApi("addPurchase", payload);
@@ -527,7 +843,7 @@
         document.getElementById("newModal").value = "";
         document.getElementById("newNote").value = "";
         status.style.color = "var(--green)";
-        status.textContent = "Berjaya disimpan ke tab Belian!";
+        status.textContent = "✅ Berjaya disimpan ke tab Belian!";
       } catch (err) {
         status.style.color = "var(--red)";
         status.textContent = "Ralat: " + err.message;
@@ -546,13 +862,13 @@
         migaBuy: parseFloat(document.getElementById("inMigaBuy").value) || 0
       };
       btn.disabled = true;
-      st.style.color = "var(--gold-soft)";
+      st.style.color = "var(--ink)";
       st.textContent = "Menyimpan harga hari ini...";
       try {
         const updated = await postApi("saveMarket", payload);
         applyData(updated);
         st.style.color = "var(--green)";
-        st.textContent = "Harga PG, Habib & MIGA-i disimpan ke tab Harian!";
+        st.textContent = "✅ Harga PG, Habib & MIGA-i disimpan!";
       } catch (err) {
         st.style.color = "var(--red)";
         st.textContent = "Ralat: " + err.message;
